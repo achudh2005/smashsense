@@ -33,8 +33,8 @@ export function generateShadowFootworkSequence(
   let prev: CourtCorner | null = null;
 
   for (let i = 0; i < Math.max(1, count); i++) {
-    const candidates = prev ? pool.filter((c) => c !== prev) : pool;
-    const corner = candidates[Math.floor(rng() * candidates.length) % candidates.length];
+    const candidates: CourtCorner[] = prev ? pool.filter((c) => c !== prev) : pool;
+    const corner: CourtCorner = candidates[Math.floor(rng() * candidates.length) % candidates.length];
     cues.push({
       step: i + 1,
       corner,
