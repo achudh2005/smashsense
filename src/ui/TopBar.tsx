@@ -3,6 +3,7 @@ import { useSmashSenseStore } from '../game/gameState';
 import { CameraResolution, RESOLUTION_PRESETS } from '../camera/cameraManager';
 import { ScoreboardOverlay } from './ScoreboardOverlay';
 import { CommandPalette } from './CommandPalette';
+import { ProToolkitModal } from './ProToolkitModal';
 import { BrandLogo } from './BrandLogo';
 import { speechService } from '../voice/speechService';
 import { Language } from '../i18n/translations';
@@ -36,6 +37,7 @@ import {
   Smartphone,
   ShieldAlert,
   Share2,
+  Wrench,
 } from 'lucide-react';
 
 interface TopBarProps {
@@ -101,6 +103,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const [isVoiceListening, setIsVoiceListening] = useState(false);
   const [isCmdPaletteOpen, setIsCmdPaletteOpen] = useState(false);
+  const [isProToolkitOpen, setIsProToolkitOpen] = useState(false);
 
   // Global keyboard shortcut for Command Palette (Cmd+K / Ctrl+K)
   useEffect(() => {
@@ -589,6 +592,19 @@ export const TopBar: React.FC<TopBarProps> = ({
             <ShieldCheck size={15} />
           </button>
 
+          {/* Pro Toolkit (100+ offline calculators) */}
+          <button
+            onClick={() => {
+              triggerHaptic('light');
+              setIsProToolkitOpen(true);
+            }}
+            className="p-2 rounded-lg bg-[#0A84FF]/15 hover:bg-[#0A84FF]/25 text-[#5AC8FA] border border-[#0A84FF]/30 transition-colors"
+            title="Pro Toolkit (Gear, Fitness, Elo, Club, Rules, Venue, Mental)"
+            aria-label="Open Pro Toolkit"
+          >
+            <Wrench size={15} />
+          </button>
+
           {/* Setup Wizard & Settings */}
           <button
             onClick={() => {
@@ -607,6 +623,12 @@ export const TopBar: React.FC<TopBarProps> = ({
       <CommandPalette
         isOpen={isCmdPaletteOpen}
         onClose={() => setIsCmdPaletteOpen(false)}
+      />
+
+      {/* Pro Toolkit Modal */}
+      <ProToolkitModal
+        isOpen={isProToolkitOpen}
+        onClose={() => setIsProToolkitOpen(false)}
       />
     </>
   );
